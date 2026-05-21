@@ -1,0 +1,20 @@
+services:
+
+  # Backend Python + FastAPI
+  dragonball-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: dragonball-backend
+    ports:
+      - "8082:8082"
+    environment:
+      - MONGODB_URI=${MONGODB_URI}
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    restart: unless-stopped
+
+networks:
+  default:
+    driver: bridge
